@@ -135,20 +135,20 @@ return {
     end,
   },
 
-  {
-    "mrcjkb/rustaceanvim",
-    opts = {
-      server = {
-        default_settings = {
-          ["rust-analyzer"] = {
-            cargo = {
-              target = "wasm32-unknown-unknown",
-            },
-          },
-        },
-      },
-    },
-  },
+  -- {
+  --   "mrcjkb/rustaceanvim",
+  --   opts = {
+  --     server = {
+  --       default_settings = {
+  --         ["rust-analyzer"] = {
+  --           cargo = {
+  --             target = "wasm32-unknown-unknown",
+  --           },
+  --         },
+  --       },
+  --     },
+  --   },
+  -- },
 
   { "andymass/vim-matchup" },
 
@@ -156,6 +156,27 @@ return {
     "kawre/leetcode.nvim",
     opts = {
       lang = "python3",
+      injector = {
+        ["python3"] = {
+          imports = function(default_imports)
+            -- Prepend the default imports with a custom import
+            table.insert(default_imports, 1, "# ruff: noqa: F403 F401 F405")
+            table.insert(default_imports, 1, "# pyright: reportWildcardImportFromLibrary=false")
+            table.insert(default_imports, 1, "# pyright: reportGeneralTypeIssues=false")
+
+            default_imports[#default_imports] = default_imports[#default_imports] .. " # noqa: F403"
+
+            return default_imports
+          end,
+        },
+        ["cpp"] = {
+          imports = function()
+            -- return a different list to omit default imports
+            return { "#include <bits/stdc++.h>", "using namespace std;" }
+          end,
+          after = "int main() {}",
+        },
+      },
     },
   },
 

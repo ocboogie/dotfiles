@@ -8,10 +8,10 @@
     ~/.config/nvim:
       create: true
       path: config/nvim
-    ~/.fish/config.fish:
+    ~/.config/fish/config.fish:
       create: true
       path: config/fish/config.fish
-    ~/.fish/fish_variables:
+    ~/.config/fish/fish_variables:
       create: true
       path: config/fish/fish_variables
     ~/.config/alacritty:

@@ -1,5 +1,5 @@
-abbr -a ls exa
-abbr -a l 'exa -albF --git'
+abbr -a ls lsd
+abbr -a l 'lsd -aglF'
 
 function multicd
     echo cd (string repeat -n (math (string length -- $argv[1]) - 1) ../)
@@ -9,7 +9,7 @@ abbr --add dotdot --regex '^\.\.+$' --function multicd
 bind --mode insert \cp up-or-search
 bind --mode insert \cn down-or-search
 bind --mode insert \cr history-pager
-bind --mode insert -k nul accept-autosuggestion
+bind --mode insert ctrl-space accept-autosuggestion
 
 starship init fish | source
 zoxide init fish | source
