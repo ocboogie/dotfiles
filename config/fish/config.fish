@@ -13,3 +13,17 @@ bind --mode insert ctrl-space accept-autosuggestion
 
 starship init fish | source
 zoxide init fish | source
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/Users/boogie/Downloads/google-cloud-sdk/path.fish.inc' ]
+    . '/Users/boogie/Downloads/google-cloud-sdk/path.fish.inc'
+end
+
+alias glogin='gcloud auth login --brief --update-adc'
+
+# Set editor to nvim
+set -gx EDITOR nvim
+
+# bun
+set --export BUN_INSTALL "$HOME/.bun"
+set --export PATH $BUN_INSTALL/bin $PATH

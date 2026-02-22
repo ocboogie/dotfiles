@@ -190,4 +190,11 @@ return {
   --   },
   -- },
   -- { "folke/persistence.nvim", false },
+  {
+    "ibhagwan/fzf-lua",
+    cmd = "FzfLua",
+    opts = {
+      fd_opts = [[--color=never --type f --hidden --follow --exclude .git ]],
+    },
+  },
 }
